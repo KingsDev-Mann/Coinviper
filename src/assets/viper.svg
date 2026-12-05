@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="120" height="40" viewBox="0 0 120 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Viper logo">
+  <title>Viper Logo</title>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#0ea5a4" />
+    </linearGradient>
+  </defs>
+  <!-- stylized viper head -->
+  <path d="M12 24 C18 4, 48 4, 60 18 C70 28, 74 30, 90 28" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="60" cy="18" r="2.6" fill="#042028" />
+  <!-- fang -->
+  <path d="M76 27 C79 24, 84 22, 86 19" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" />
+</svg>

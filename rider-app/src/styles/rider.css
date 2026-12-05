@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+.rider-app { padding: 1rem; }
+.rider-nav { margin-bottom: 1rem; }
+.map-placeholder { background: #eef; border: 1px dashed #99c; padding: 2rem; margin: 1rem 0; }
+.ride-form label { display: block; margin-bottom: 0.5rem; }

@@ -1,0 +1,34 @@
+COINViper Administrative Dashboard — Demo Access Handoff
+=========================================================
+
+This is a safe handoff note for the public demo. Do not place production
+administrator credentials in this file, in the repository, or in screenshots.
+
+Current demo status
+------------------
+The current React demo reads optional build-time values from:
+
+REACT_APP_DEMO_ADMIN_USERNAME
+REACT_APP_DEMO_ADMIN_PASSWORD
+REACT_APP_DEMO_ADMIN_EMAIL
+
+Configure those values only in a local ignored .env file or deployment secret
+store before starting/building the demo. They are embedded in a CRA browser
+bundle and are NOT suitable for production authentication.
+
+Production rule
+---------------
+Production admin access must use the backend with a password hash, secure
+server-side session, role middleware, MFA, rate limiting, audit logging, and a
+password-manager/secret-manager workflow. Use a disposable read-only demo role
+for public testers instead of sharing an administrator account.
+
+Before publishing
+-----------------
+- Rotate any demo credential after a public test period.
+- Never commit .env, .env.local, passwords, recovery codes, or API keys.
+- Disable client-side demo admin access before production deployment.
+- Confirm that the backend admin role is protected independently of the UI.
+
+See COINViper_RECOMMENDATIONS.md and ADMIN_CREDENTIALS.md for the complete
+security, workflow, testing, and deployment recommendations.

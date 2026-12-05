@@ -1,0 +1,72 @@
+:root {
+  --accent-strong: #0891b2;
+  --accent-soft: rgba(6, 182, 212, 0.12);
+  --border-soft: rgba(148, 163, 184, 0.26);
+  --focus-ring: 0 0 0 3px rgba(6, 182, 212, 0.24);
+}
+
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(16px);
+}
+
+.nav-links a:not(.btn) { transition: color .2s ease, background .2s ease; }
+.nav-links a:not(.btn):hover { color: #fff; background: rgba(6, 182, 212, .12); }
+.btn { border: 1px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary, .btn.signup, .btn.profile, .btn.primary-orange { background: var(--accent); color: var(--text-contrast); box-shadow: 0 8px 20px rgba(6,182,212,.18); }
+.btn.primary:hover, .btn.signup:hover, .btn.profile:hover, .btn.primary-orange:hover { background: var(--accent-strong); color: #fff; }
+.btn.outline, .btn.logout { border-color: rgba(148, 163, 184, .35); }
+
+.section { max-width: 1180px; padding: 72px 28px; }
+.section > h2 { color: var(--bg-dark); letter-spacing: -.02em; }
+.market-section { background: linear-gradient(145deg, #f0fdff, #f8fafc); border: 1px solid var(--border-soft); box-shadow: 0 18px 45px rgba(15,23,42,.07); }
+.feature-card, .coin-card, .stat-card { border: 1px solid var(--border-soft); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.feature-card:hover, .coin-card:hover { border-color: rgba(6,182,212,.45); box-shadow: 0 20px 50px rgba(6,182,212,.12); }
+.plans-section { border-radius: 28px 28px 0 0; overflow: hidden; }
+
+.modal-overlay, .admin-modal-overlay { background: rgba(7,17,38,.78); backdrop-filter: blur(10px); }
+.modal-content, .faq-modal, .admin-modal-content { border: 1px solid rgba(6,182,212,.22); border-radius: 18px; box-shadow: 0 24px 80px rgba(2,6,23,.35), 0 0 0 1px rgba(255,255,255,.05); }
+.modal-content h2, .faq-modal .modal-header { background: linear-gradient(135deg, var(--bg-dark), #12314a); color: #fff; }
+.modal-close, .close-btn, .modal-close-btn { border-radius: 10px; transition: background .2s ease, color .2s ease; }
+.modal-close:hover, .close-btn:hover, .modal-close-btn:hover { background: var(--accent-soft); color: var(--accent-strong); }
+.form-group input, .admin-modal-content input[type="text"], .admin-modal-content input[type="number"] { border-color: var(--border-soft); transition: border-color .2s ease, box-shadow .2s ease; }
+.form-group input:focus, .admin-modal-content input:focus { border-color: var(--accent); box-shadow: var(--focus-ring); outline: none; }
+
+.admin-dashboard { padding: 0; background: radial-gradient(circle at top right, rgba(6,182,212,.1), transparent 32%), #0a0f1a; }
+.admin-header h1::before { background: var(--accent); }
+.admin-logout-btn { background: transparent; border: 1px solid rgba(6,182,212,.45); }
+.admin-logout-btn:hover { background: rgba(6,182,212,.14); }
+.admin-modal-content { background: linear-gradient(180deg, #0b1b2b, #0b1220); }
+.admin-modal-content .btn.save-btn { background: var(--accent); color: var(--text-contrast); }
+.admin-modal-content .btn.save-btn:hover { background: var(--accent-strong); color: #fff; }
+.admin-modal-content .btn.cancel-btn { background: #334155; }
+
+.user-dashboard-page { background: linear-gradient(180deg, #eefbfe 0, var(--surface-2) 260px); }
+.stat-box, .chart-section, .trading-section, .profile-card, .quick-actions, .recent-transactions { border: 1px solid var(--border-soft); box-shadow: 0 16px 34px rgba(15,23,42,.07); }
+.action-btn, .trade-btn, .edit-toggle, .btn-market-open { border: 1px solid transparent; box-shadow: 0 8px 18px rgba(15,23,42,.08); }
+.action-btn.deposit, .trade-btn.buy, .btn-market-open { background: var(--accent); color: var(--text-contrast); }
+.action-btn.deposit:hover, .trade-btn.buy:hover, .btn-market-open:hover { background: var(--accent-strong); color: #fff; }
+.action-btn.withdraw { background: #0f766e; }
+.action-btn.history { background: #155e75; }
+.action-btn.logout { background: #334155; }
+.modal-overlay .modal-content { background: #f8fafc; }
+.modal-overlay .modal-content h2 { background: linear-gradient(135deg, var(--bg-dark), #12314a); }
+.modal-overlay .modal-close-btn { background: var(--bg-dark); }
+.modal-overlay .modal-close-btn:hover { background: var(--accent); color: var(--text-contrast); }
+
+@media (max-width: 700px) {
+  .nav { padding: 14px 16px; }
+  .nav-links { gap: 6px; }
+  .nav-links a, .nav-links .btn { padding: 8px 9px; font-size: .86rem; }
+  .section { padding: 48px 18px; }
+}

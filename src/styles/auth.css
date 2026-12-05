@@ -1,0 +1,344 @@
+/* Auth Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  background: white;
+  padding: 0;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-verification-notice {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  border-radius: 10px;
+  background: rgba(6, 182, 212, 0.08);
+}
+
+.auth-verification-notice p {
+  margin: 0 0 0.75rem;
+  line-height: 1.45;
+}
+
+.auth-verification-page {
+  max-width: 680px;
+  margin: 4rem auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.modal-content h2 {
+  margin: 0;
+  padding: 20px;
+    background: var(--accent);
+    color: var(--surface);
+  border-radius: 12px 12px 0 0;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.modal-close:hover {
+  opacity: 1;
+}
+
+.auth-form {
+  padding: 20px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+    color: var(--bg-dark);
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+    border: 1px solid rgba(226,232,240,0.9);
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.submit-btn {
+  width: 100%;
+    background: var(--accent);
+    color: var(--surface);
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+  background: #006666;
+}
+
+.auth-footer {
+  margin-top: auto;
+  padding: 20px;
+    background: var(--surface);
+  border-top: 1px solid #eee;
+  border-radius: 0 0 12px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.auth-footer-nav {
+  display: flex;
+  gap: 15px;
+}
+
+.auth-footer .btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-footer .btn.home {
+  background: var(--accent);
+  color: var(--surface);
+  border: none;
+}
+
+.auth-footer .btn.home:hover {
+  background: #006666;
+}
+
+.auth-footer .btn.secondary {
+  background: var(--surface);
+  color: teal;
+  border: 1px solid teal;
+}
+
+.auth-footer .btn.secondary:hover {
+  background: #f0f9f9;
+}
+
+/* Profile Page */
+.profile-page {
+  padding: 48px 20px;
+    background: var(--surface-2);
+  min-height: calc(100vh - 64px);
+}
+
+.profile-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.profile-section {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.profile-info p {
+  margin: 12px 0;
+    color: var(--muted);
+}
+
+.edit-form .form-group {
+  margin-bottom: 16px;
+}
+
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.edit-btn, .save-btn, .cancel-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.save-btn {
+  background: var(--success);
+  color: var(--surface);
+}
+
+.cancel-btn {
+  background: var(--danger);
+  color: var(--surface);
+}
+
+.crypto-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.crypto-item {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.crypto-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.crypto-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.crypto-symbol {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.crypto-price {
+  margin-left: auto;
+  text-align: right;
+}
+
+.price-change.positive { color: #10b981; }
+.price-change.negative { color: #ef4444; }
+
+.crypto-address {
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+}
+
+.crypto-address code {
+  display: block;
+  font-size: 0.875rem;
+  word-break: break-all;
+    color: var(--muted);
+}
+
+/* Admin Dashboard */
+.admin-dashboard {
+  padding: 48px 20px;
+  background: #f8fafc;
+  min-height: calc(100vh - 64px);
+}
+
+.admin-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.admin-section {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.coin-management-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.address-edit {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.address-edit input {
+  padding: 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  min-width: 300px;
+}
+
+.users-table {
+  overflow-x: auto;
+}
+
+.users-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.users-table th {
+  background: #f8fafc;
+  font-weight: 600;
+    color: var(--bg-dark);
+}
+
+@media (max-width: 768px) {
+  .coin-management-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  .address-edit {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .address-edit input {
+    width: 100%;
+  }
+}

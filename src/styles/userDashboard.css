@@ -1,0 +1,767 @@
+/* ---------------------- GLOBAL FIXES ---------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ---------------------- User Dashboard Styles ---------------------- */
+.user-dashboard-page {
+  min-height: 100vh;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+}
+
+.user-dashboard-container {
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 20px;
+  width: 100%;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.dashboard-header h1 {
+  font-size: 2rem;
+  color: var(--bg-dark);
+  margin: 0;
+}
+
+.user-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.stat-box {
+  background: white;
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  color: var(--bg-dark);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  /* allow the main column to shrink gracefully on smaller screens */
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Main Content */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Chart Section */
+.chart-section {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.coin-selector {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.coin-select-btn {
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.coin-select-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.chart-container {
+  height: 400px;
+  min-height: 300px;
+  margin-top: 16px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart-container canvas,
+.chart-container svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+}
+
+/* Trading Section */
+.trading-section {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.coins-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  overflow-x: hidden;
+}
+
+.coins-grid { align-items: stretch; }
+
+/* ensure coin-card internals don't overflow and adapt nicely */
+.coin-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 160px;
+}
+
+.coin-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.coin-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.coin-card-header {
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.coin-card img {
+  max-width: 100%;
+  height: auto;
+}
+
+.coin-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.coin-logo-placeholder {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e6f7f5, #f2fbfa);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0,0,0,0.12);
+  border-top-color: teal;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* USDT specific styles */
+.usdt-addresses {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.usdt-row {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: auto 1fr auto; /* label | code | copy button */
+}
+
+.usdt-row strong { color: #475569; margin-right: 6px; min-width: 72px; }
+
+.usdt-row code {
+  background: #f8fafc;
+  padding: 6px 10px;
+  border-radius: 4px;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* generic single-address row formatting */
+.address-row code {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .address-row code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .usdt-row { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .usdt-row strong { min-width: auto; }
+}
+
+@media (min-width: 680px) {
+  .usdt-addresses { grid-template-columns: 1fr 1fr; }
+  .usdt-row { grid-template-columns: auto 1fr auto; }
+}
+
+.copy-btn {
+  background: #0f1724;
+  color: #ffffff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.12s, transform 0.12s;
+}
+
+.copy-btn:hover {
+  background: #0b1220;
+  transform: translateY(-2px);
+}
+
+.coin-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.coin-info h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: #0f1724;
+}
+
+.coin-symbol {
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.coin-price-info {
+  text-align: right;
+}
+
+.current-price {
+  font-weight: 600;
+  color: #0f1724;
+}
+
+.price-change {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.price-change.positive { color: #10b981; }
+.price-change.negative { color: var(--danger); }
+
+.coin-card-body {
+  padding: 16px;
+}
+
+/* ensure coin-card body grows so buy button sits at bottom for equal-height cards */
+.coin-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1 1 auto;
+}
+
+.address-display {
+  background: #f1f5f9;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.address-display span {
+  display: block;
+  font-size: 0.9375rem;
+  color: #475569;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.address-display code {
+  display: block;
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.875rem;
+  color: var(--bg-dark-2);
+  background: var(--surface);
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  margin: 4px 0;
+}
+
+.address-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+/* show address and copy inline on wider screens for compactness */
+@media (max-width: 767px) {
+  .address-row { grid-template-columns: 1fr; }
+}
+
+.trade-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.trade-btn.buy {
+  background: #06b6d4;
+  color: white;
+}
+
+.trade-btn.buy:hover {
+  background: #0891b2;
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 250px;
+}
+
+/* make sidebar cards take full width and keep consistent spacing */
+.dashboard-sidebar > * {
+  width: 100%;
+}
+
+.recent-transactions {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.recent-list {
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.recent-item { padding: 8px; display:flex; gap: 12px; justify-content: space-between; align-items:center; }
+.recent-item .status-pill { padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight:700; }
+.recent-item .status-pill {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* general (list) status pill colors */
+.status-pill { display: inline-block; padding: 4px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+.status-pill.status-pending { background: rgba(249,115,22,0.12); color: var(--pending); border: 1px solid rgba(249,115,22,0.18); }
+.status-pill.status-completed { background: rgba(16,163,127,0.08); color: var(--success); border: 1px solid rgba(16,163,127,0.12); }
+.status-pill.status-deposited { background: rgba(6,182,212,0.08); color: var(--accent); border: 1px solid rgba(6,182,212,0.12); }
+.status-pill.status-failed { background: rgba(239,68,68,0.08); color: var(--danger); border: 1px solid rgba(239,68,68,0.12); }
+.status-pill.status-rejected { background: rgba(120,120,120,0.08); color: #6b7280; border: 1px solid rgba(120,120,120,0.12); }
+
+/* pill for coin card header (solid pill) */
+.coin-status-pill { padding: 6px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; }
+.coin-status-pill.status-pending { background: var(--pending); }
+.coin-status-pill.status-completed { background: var(--success); }
+.coin-status-pill.status-deposited { background: var(--accent); }
+.coin-status-pill.status-failed { background: var(--danger); }
+
+/* Transaction list in modal: slightly tighter spacing */
+.transactions-list { gap: 8px; }
+.transaction-item { padding: 10px 0; border-bottom: 1px solid #e6eef0; }
+.tx-meta { font-size: 13px; color: #64748b; }
+.tx-status { font-size: 12px; }
+
+/* minor typography / spacing refinements */
+.dashboard-header h1 { font-weight: 700; letter-spacing: -0.2px; }
+.profile-card, .quick-actions { padding: 18px; }
+
+/* Improve the look of buttons on small screens */
+@media (max-width: 480px) {
+  .trade-btn, .action-btn { padding: 10px; font-size: 0.95rem; }
+  .stat-box { min-width: 140px; }
+  .dashboard-container { padding: 16px; }
+  .dashboard-header h1 { font-size: 1.25rem; }
+}
+
+/* Medium screens: move sidebar below but keep it visually distinct */
+@media (max-width: 1024px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .dashboard-sidebar { width: 100%; }
+  .dashboard-sidebar > * { margin-bottom: 8px; }
+}
+
+/* Profile Card */
+.profile-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.profile-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+/* Page title / subtitle */
+.page-title {
+  margin: 6px 0 0 0;
+  color: #475569;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Transaction and recent list refinements */
+.recent-item .recent-left { font-weight: 700; }
+.recent-item .tx-date { font-size: 12px; color: #64748b; }
+.transaction-item .tx-meta { font-size: 13px; color: #64748b; }
+.transaction-item .tx-status { font-size: 12px; }
+
+.edit-toggle {
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: transparent;
+  color: #06b6d4;
+  cursor: pointer;
+}
+
+.profile-details .detail-item {
+  margin-bottom: 16px;
+}
+
+.detail-label {
+  display: block;
+  color: #64748b;
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+
+.detail-value {
+  color: #0f1724;
+  font-weight: 500;
+}
+
+/* Quick Actions */
+.quick-actions {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quick-actions h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.25rem;
+}
+
+.action-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.action-btn:last-child {
+  margin-bottom: 0;
+}
+
+.action-btn.deposit { background: var(--success); color: var(--surface); }
+.action-btn.withdraw { background: var(--pending); color: var(--surface); }
+.action-btn.history { background: #8b5cf6; color: var(--surface); }
+.action-btn.logout { background: var(--danger); color: var(--surface); }
+
+/* ---------------------- Responsive Design ---------------------- */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    min-width: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .user-stats {
+    flex-wrap: wrap;
+  }
+
+  .coins-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-container {
+    height: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-dashboard-container {
+    padding: 16px;
+  }
+
+  .stat-box {
+    padding: 12px;
+  }
+
+  .chart-container {
+    height: 260px;
+  }
+
+  .coin-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .coin-price-info {
+    text-align: left;
+    margin-top: 8px;
+  }
+
+  .trade-btn {
+    font-size: 0.875rem;
+    padding: 10px;
+  }
+}
+
+/* ---------------------- Copied Alert ---------------------- */
+.copied-alert {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, #16a34a, #059669);
+  color: #ffffff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.98rem;
+  z-index: 99999;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.16);
+  animation: slideInOut 2.2s ease forwards;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes slideInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+}
+
+.copied-alert .copied-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+.copied-alert .copied-text { display: inline-block; }
+
+/* ---------------------- Modal Overlay & Content ---------------------- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow-x: hidden;
+}
+
+.modal-content {
+  background: #ffffff;
+  color: #0f1724;
+  padding: 2rem;
+  border-radius: 1rem;
+  max-width: 600px;
+  width: 90%;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.modal-content.modal-xl {
+  max-width: 1200px;
+  width: 90%;
+}
+
+/* Transactions modal flex layout */
+.transactions-modal-flex { display: flex; gap: 24px; align-items: flex-start; }
+.transactions-modal-flex .recent-section { width: 320px; max-height: 420px; overflow-y: auto; }
+.transactions-modal-flex .history-section { flex: 1; max-height: 420px; overflow-y: auto; }
+
+@media (max-width: 900px) {
+  .transactions-modal-flex { display: block; }
+  .transactions-modal-flex .recent-section { width: 100%; margin-bottom: 12px; }
+  .transactions-modal-flex .history-section { width: 100%; }
+}
+
+.transactions-modal-flex h3 { margin: 0 0 12px 0; }
+.recent-section .recent-item, .history-section .transaction-item { background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; }
+
+.modal-content .chart-container {
+  height: 420px;
+}
+
+@media (max-width: 768px) {
+  .modal-content .chart-container {
+    height: 300px;
+  }
+}
+
+.modal-close-btn {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  background: #0f1724;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  background: #000000;
+}
+
+/* ------------------- Buttons ------------------- */
+.btn-market-open {
+  background: #007bff;
+  color: white;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-market-open:hover {
+  background: #0056b3;
+  transform: scale(1.05);
+}
