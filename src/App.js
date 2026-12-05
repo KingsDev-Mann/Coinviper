@@ -8,6 +8,7 @@ import './styles/adminDashboard.css';
 import './styles/pages.css';
 import './styles/footer.css';
 import './styles/theme.css';
+import './styles/responsive.css';
 import viper from './assets/venom.png';
 import LiveChart from './components/LiveChart';
 import AuthModal from './components/AuthModal';

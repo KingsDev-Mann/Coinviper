@@ -1,0 +1,397 @@
+/* Responsive layout contract for phone, tablet, desktop, and wide displays. */
+
+html,
+body,
+#root,
+.App {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+svg,
+canvas,
+video,
+iframe {
+  max-width: 100%;
+}
+
+.nav,
+.hero-inner,
+.page-content,
+.user-dashboard-container,
+.admin-container,
+.footer-content {
+  min-width: 0;
+}
+
+.nav-brand {
+  flex: 0 0 auto;
+}
+
+.nav-links {
+  min-width: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-links li,
+.nav-links a,
+.nav-links button {
+  min-width: 0;
+}
+
+.hero h1,
+.section h2,
+.page-content h1,
+.page-content h2,
+.page-content h3,
+.admin-header h1,
+.dashboard-header h1 {
+  overflow-wrap: anywhere;
+}
+
+.section,
+.page-content {
+  width: min(100%, 1200px);
+}
+
+.market-chart-layout,
+.market-stats,
+.dashboard-grid,
+.admin-grid,
+.footer-content {
+  min-width: 0;
+}
+
+.chart-side,
+.dashboard-main,
+.dashboard-sidebar,
+.admin-main,
+.admin-sidebar {
+  min-width: 0;
+}
+
+.chart-wrapper,
+.chart-container {
+  min-width: 0;
+}
+
+.mini-coin-list {
+  flex: 0 1 220px;
+  max-width: 100%;
+}
+
+.coin-card,
+.feature-card,
+.plan-card,
+.service-card,
+.testimonial-card,
+.value-card,
+.blog-card,
+.admin-section,
+.stat-card {
+  min-width: 0;
+}
+
+.coin-info,
+.coin-price-info,
+.address-display,
+.address-edit,
+.transaction-actions {
+  min-width: 0;
+}
+
+.address-display code,
+.address-row code,
+.usdt-row code,
+.detail-value,
+.admin-modal-content pre {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.table-responsive {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-responsive table {
+  min-width: 640px;
+}
+
+.modal-overlay,
+.admin-modal-overlay {
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.modal-content,
+.admin-modal-content {
+  width: min(100%, 720px);
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.modal-content.modal-xl,
+.admin-modal-content.modal-lg {
+  width: min(100%, 1200px);
+}
+
+@media (min-width: 1440px) {
+  .section,
+  .page-content {
+    max-width: 1280px;
+  }
+
+  .user-dashboard-container,
+  .admin-container,
+  .footer-content {
+    max-width: 1480px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .nav {
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex: 1 1 auto;
+  }
+
+  .plans-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .section,
+  .page-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .market-chart-layout {
+    flex-direction: column;
+  }
+
+  .chart-side,
+  .mini-coin-list {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  .mini-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .values-grid,
+  .team-grid,
+  .support-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .nav {
+    flex-direction: column;
+    padding: 12px 16px;
+  }
+
+  .nav-brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .nav-links a,
+  .nav-links .btn,
+  .nav-links button {
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+
+  .hero {
+    padding: 56px 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.8rem, 8vw, 2.35rem);
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta .btn {
+    text-align: center;
+  }
+
+  .section,
+  .page-content,
+  .user-dashboard-container,
+  .admin-container {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+
+  .market-section,
+  .portfolio-section,
+  .trading-section,
+  .chart-section,
+  .profile-card,
+  .quick-actions,
+  .admin-section {
+    padding: 18px;
+  }
+
+  .chart-wrapper {
+    height: clamp(240px, 64vw, 340px);
+    padding: 8px;
+  }
+
+  .mini-list,
+  .values-grid,
+  .team-grid,
+  .support-options,
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .market-stats,
+  .section-header,
+  .dashboard-header,
+  .profile-header {
+    align-items: stretch;
+  }
+
+  .section-header,
+  .dashboard-header {
+    gap: 14px;
+  }
+
+  .coin-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .coin-select-btn {
+    width: 100%;
+    padding: 9px 10px;
+  }
+
+  .coin-card-header {
+    align-items: flex-start;
+  }
+
+  .coin-price-info {
+    width: 100%;
+    text-align: left;
+  }
+
+  .article-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .admin-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .admin-logout-btn {
+    justify-content: center;
+  }
+
+  .coin-management-item,
+  .address-display,
+  .address-edit {
+    align-items: stretch;
+  }
+
+  .address-edit .btn,
+  .address-display .btn,
+  .transaction-actions .btn {
+    width: 100%;
+  }
+
+  .transaction-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .admin-modal-content {
+    padding: 18px;
+    max-height: calc(100vh - 24px);
+  }
+
+  .transactions-modal-flex .recent-section,
+  .transactions-modal-flex .history-section {
+    max-height: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-links a,
+  .nav-links .btn,
+  .nav-links button {
+    padding: 7px 8px;
+    font-size: 0.78rem;
+  }
+
+  .page-content,
+  .section,
+  .user-dashboard-container,
+  .admin-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .coin-selector {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-card {
+    padding: 22px 18px;
+  }
+
+  .plan-price .amount {
+    font-size: 2rem;
+  }
+
+  .modal-content,
+  .admin-modal-content {
+    border-radius: 14px;
+    padding: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
